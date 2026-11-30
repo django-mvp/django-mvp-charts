@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     "django.contrib.sites",
     "django.contrib.staticfiles",
     "mvp",
+    "mvp_layout",
     "daisy_cotton",
     "easy_icons",
     "crispy_forms",
