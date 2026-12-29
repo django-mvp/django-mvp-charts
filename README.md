@@ -88,6 +88,19 @@ Both lines are yours. This package emits no script tag and supplies no component
 
 The ECharts line is the development route, covered in full under [Getting ECharts to the browser](#getting-echarts-to-the-browser). A project that bundles ECharts itself drops it and keeps the other.
 
+### Tailwind classes
+
+The component's markup uses Tailwind utility classes and daisyUI's `loading` classes, and Tailwind only generates a class it finds in the files it scans. The package ships `mvp_charts/tailwind/index.css`, a Tailwind source file that scans the installed `mvp_charts` package for them, and `MvpChartsConfig.tailwind_css` names it. There are two ways to use it:
+
+- A project built with django-mvp names the package to django-mvp's `mvp_tailwind`, which finds the file through the app's `tailwind_css`.
+- Any other project imports the file from its own Tailwind entry stylesheet, with the path from that stylesheet to the installed package:
+
+```css
+@import "../.venv/lib/python3.12/site-packages/mvp_charts/tailwind/index.css";
+```
+
+The file lists classes and defines no rules of its own, and it carries no daisyUI or theme: your build supplies both.
+
 ## Building the chart
 
 The chart is a pyecharts object, built wherever it is convenient to build one — a view, a service function, a management command that caches the result. pyecharts is a mature Python API over the whole of ECharts, so anything ECharts can draw is reachable, and it is reachable in Python rather than through a template attribute someone here had to think of first.

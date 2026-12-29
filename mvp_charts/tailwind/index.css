@@ -1,0 +1,11 @@
+/* The classes django-mvp-charts writes, for a project's Tailwind build to import.
+   MvpChartsConfig.tailwind_css names this file. It defines no rule of its own and
+   carries no theme or daisyUI: the importing build supplies both. */
+
+/* Every class written in the component's template and the package's Python. */
+@source "..";
+
+/* The component's template joins these onto its markup inside `{% if %}` tags:
+   the figure and the box around the drawing surface fill the element around the
+   chart when it is given no height and no aspect ratio. */
+@source inline("h-full flex-1 min-h-0");

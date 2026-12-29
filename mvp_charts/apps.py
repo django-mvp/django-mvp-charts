@@ -10,3 +10,4 @@ class MvpChartsConfig(AppConfig):
     name = "mvp_charts"
     label = "mvp_charts"
     verbose_name = _("Charts")
+    tailwind_css = "tailwind/index.css"
