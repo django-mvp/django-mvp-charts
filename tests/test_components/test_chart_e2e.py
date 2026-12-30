@@ -29,12 +29,47 @@ CHARTS_DRAWN = """
     figure.querySelector('[data-mvp-chart-surface]'))))
 """
 
+ECHARTS_UNLOADED = """
+() => typeof echarts === 'undefined'
+  && document.querySelector('script[src$="echarts.min.js"]').src
+"""
+
+
+def open_charts(page, url):
+    """Open a page of charts and wait until every chart on it is drawn.
+
+    The demo loads ECharts from a CDN. When the browser cannot fetch it, this
+    fails naming the script instead of erroring inside the page.
+
+    Args:
+        page: The Playwright page to load it in.
+        url: The address of the page.
+    """
+    page.goto(url)
+    unloaded = page.evaluate(ECHARTS_UNLOADED)
+    if unloaded:
+        pytest.fail(
+            f"the browser could not load ECharts from {unloaded}, so no chart "
+            "on the page can be drawn",
+            pytrace=False,
+        )
+    page.wait_for_function(CHARTS_DRAWN, timeout=10000)
+
 
 @pytest.fixture
 def drawn_page(chromium, live_server, page):
-    page.goto(f"{live_server.url}/chart-types/")
-    page.wait_for_function(CHARTS_DRAWN, timeout=10000)
+    open_charts(page, f"{live_server.url}/chart-types/")
     return page
+
+
+class TestAPageWhoseChartingLibraryCannotBeFetched:
+    def test_it_fails_naming_the_script(self, chromium, live_server, page):
+        page.route("**/echarts.min.js", lambda route: route.abort())
+
+        with pytest.raises(pytest.fail.Exception) as failure:
+            open_charts(page, f"{live_server.url}/chart-types/")
+
+        assert "cdn.jsdelivr.net/npm/echarts@" in str(failure.value)
 
 
 class TestAChartIsDrawn:
@@ -106,8 +141,7 @@ def sizing_page(chromium, live_server, page):
         "console",
         lambda message: message.type == "warning" and warnings.append(message.text),
     )
-    page.goto(f"{live_server.url}/probe/sizing/")
-    page.wait_for_function(CHARTS_DRAWN, timeout=10000)
+    open_charts(page, f"{live_server.url}/probe/sizing/")
     page.wait_for_timeout(200)
     return page, warnings
 
@@ -248,8 +282,7 @@ class TestWithNoChartingLibrary:
 
 @pytest.fixture
 def renderer_page(chromium, live_server, page):
-    page.goto(f"{live_server.url}/probe/renderer/")
-    page.wait_for_function(CHARTS_DRAWN, timeout=10000)
+    open_charts(page, f"{live_server.url}/probe/renderer/")
     return page
 
 
@@ -299,8 +332,7 @@ class TestTheDrawnEvent:
 class TestTheDemosChartReachedFromThePage:
     @pytest.fixture
     def options_page(self, chromium, live_server, page):
-        page.goto(f"{live_server.url}/options/")
-        page.wait_for_function(CHARTS_DRAWN, timeout=10000)
+        open_charts(page, f"{live_server.url}/options/")
         return page
 
     def test_it_is_drawn_as_svg(self, options_page):
@@ -512,8 +544,7 @@ READ_TILE = """
 
 @pytest.fixture
 def patterns_page(chromium, live_server, page):
-    page.goto(f"{live_server.url}/probe/patterns/")
-    page.wait_for_function(CHARTS_DRAWN, timeout=10000)
+    open_charts(page, f"{live_server.url}/probe/patterns/")
     return page
 
 
