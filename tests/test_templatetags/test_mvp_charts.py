@@ -176,7 +176,9 @@ class TestValuesAViewProduces:
         Group.objects.bulk_create([Group(name="Admins"), Group(name="Editors")])
         ids = list(Group.objects.order_by("name").values_list("id", flat=True))
 
-        assert series(Group.objects.order_by("name").values_list("id", flat=True)) == ids
+        assert (
+            series(Group.objects.order_by("name").values_list("id", flat=True)) == ids
+        )
 
     def test_numpy_integers_and_booleans_are_lost_and_item_carries_them(self):
         values = [np.int64(3), np.bool_(True)]
