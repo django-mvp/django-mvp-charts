@@ -26,6 +26,7 @@ It does not ship ECharts. Your project supplies it.
 | To | Read |
 |---|---|
 | Install the package and draw a first chart | [Getting started](getting-started.md) |
+| Pass querysets, durations, numpy or pandas values | [Give a chart values it can carry](how-to/give-a-chart-values-it-can-carry.md) |
 | Give a chart a size | [Size a chart](how-to/size-a-chart.md) |
 | Make a chart readable without seeing it | [Make a chart accessible](how-to/make-a-chart-accessible.md) |
 | Tell series apart without colour | [Patterns as well as colour](https://github.com/django-mvp/django-mvp-charts#patterns-as-well-as-colour) |
