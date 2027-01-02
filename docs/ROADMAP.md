@@ -68,12 +68,12 @@ The breadth that makes the package dependable rather than merely usable.
 
 ### R3 — The awkward types, proven rather than assumed
 
-*feature · advances G3*
+*delivered in [#113](https://github.com/django-mvp/django-mvp-charts/issues/113) · advances G3*
 
-pyecharts serialises dates, times, decimals and missing values, and the demo shows it doing so. What
-is not yet covered is the rest of what a Django view produces: querysets, `timezone`-aware
-datetimes, `timedelta`, and the numeric types numpy and pandas introduce when a project reaches for
-them. Each either works, or has a documented shape to convert to first.
+pyecharts serialises dates, times, decimals and missing values. The rest of what a Django view
+produces is tested against it too: querysets, `timezone`-aware datetimes, `timedelta`, and the
+values numpy and pandas introduce. Each either works, or has the shape to convert it to first in
+[Give a chart values it can carry](developer/how-to/give-a-chart-values-it-can-carry.md).
 
 Serves G3.
 

@@ -50,7 +50,11 @@ include = ["mvp_charts", "README.md", "LICENSE"]
 # Shared toolchain bundle from django-mvp/shared, pinned to a release tag so
 # every package in this organisation runs one version of each tool. Ships ruff,
 # mypy, deptry, pre-commit, pytest, pytest-django, coverage and django-stubs.
-dev = ["mvp-shared[dev,test]"]
+dev = [
+    "mvp-shared[dev,test]",
+    "numpy>=2",
+    "pandas>=2.2",
+]
 
 [tool.uv.sources]
 mvp-shared = { git = "https://github.com/django-mvp/shared.git", tag = "v0.8.0" }

@@ -64,7 +64,8 @@ class RevenueView(TemplateView):
 ```
 
 Dates, times, `Decimal` values and `None` in the data are serialised by pyecharts, so there is
-nothing to convert first.
+nothing to convert first. A `timedelta`, a queryset used as axis labels, and numpy and pandas values
+need converting: see [Give a chart values it can carry](how-to/give-a-chart-values-it-can-carry.md).
 
 ## Place it in a template
 
