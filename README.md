@@ -41,16 +41,18 @@ Your template places it:
 
 That is the whole API. One component, seven attributes, and no JavaScript on the page.
 
+The [guide](https://github.com/django-mvp/django-mvp-charts/blob/main/docs/developer/index.md) covers setup, one how-to per task, and a reference for the component, the template tag and the browser module.
+
 ## Status
 
-Version 0.0.1. Nothing here is stable.
+Alpha: the API may still change between releases.
 
 ## Requirements
 
 - Python 3.12+
 - Django 5.2, 6.0 or 6.1
-- django-mvp 0.24.0+
-- pyecharts 2.1+
+- django-mvp 0.50 up to, but not including, 0.55
+- pyecharts 2.1 or later, below 3.0
 
 ## Install
 
